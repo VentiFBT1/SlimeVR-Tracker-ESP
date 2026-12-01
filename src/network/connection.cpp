@@ -557,6 +557,28 @@ void Connection::searchForServer() {
 			break;
 		}
 
+#ifdef ESP32
+		// While searching, this tracker also receives other trackers' discovery
+		// broadcasts. Venti's discovery packet (~170 bytes) is larger than
+		// m_Packet, and on ESP32 unread bytes stay queued: parsePacket() then
+		// returns 0 forever and the server's handshake is never seen until a
+		// reboot (SlimeVR-Tracker-ESP issue #516). Drain oversized datagrams.
+		if (packetSize > static_cast<int>(sizeof(m_Packet))) {
+			int remaining = packetSize;
+			while (remaining > 0) {
+				int bytesRead = m_UDP.read(
+					m_Packet,
+					std::min(sizeof(m_Packet), static_cast<size_t>(remaining))
+				);
+				if (bytesRead <= 0) {
+					break;
+				}
+				remaining -= bytesRead;
+			}
+			continue;
+		}
+#endif
+
 		// receive incoming UDP packets
 		[[maybe_unused]] int len = m_UDP.read(m_Packet, sizeof(m_Packet));
 
