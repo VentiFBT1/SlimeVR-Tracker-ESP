@@ -6,12 +6,14 @@
 | --- | --- | --- |
 | Regular Venti / LSM6DSV | `esp32c3` (default) | `esp32c3-firmware.bin` |
 | ICM-45686 | `esp32c3_icm45686` | `esp32c3_icm45686-firmware.bin` |
+| BMI270 | `esp32c3_bmi270` | `esp32c3_bmi270-firmware.bin` |
 
 Build locally:
 
 ```sh
 pio run -e esp32c3
 pio run -e esp32c3_icm45686
+pio run -e esp32c3_bmi270
 ```
 
 Local outputs are `.pio/build/<environment>/firmware.bin`. Running `python ci/build.py` builds both and copies the named binaries into `build/`. GitHub Actions uploads them together in its `binaries` artifact when this branch is pushed or the workflow runs manually.
