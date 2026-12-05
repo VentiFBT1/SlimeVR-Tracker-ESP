@@ -7,6 +7,7 @@
 | Regular Venti / LSM6DSV | `esp32c3` (default) | `esp32c3-firmware.bin` |
 | ICM-45686 | `esp32c3_icm45686` | `esp32c3_icm45686-firmware.bin` |
 | BMI270 | `esp32c3_bmi270` | `esp32c3_bmi270-firmware.bin` |
+| Auto-detect (BMI270 / LSM6DSV / ICM-45686) | `esp32c3_auto` | `esp32c3_auto-firmware.bin` |
 
 Build locally:
 

@@ -212,6 +212,14 @@ public:
 		sensorInterface->init();
 		sensorInterface->swapIn();
 
+#ifdef VENTI_AUTO_IMUS
+		// Venti trackers only ever use these three sensors.
+		return checkSensorsPresent<
+			AccessInterface,
+			SoftFusionBMI270,
+			SoftFusionLSM6DSV,
+			SoftFusionICM45686>(sensorID, sensorInterface, accessInterface);
+#else
 		return checkSensorsPresent<
 			AccessInterface,
 			// SoftFusionLSM6DS3TRC,
@@ -224,6 +232,7 @@ public:
 			SoftFusionICM45686,
 			// SoftFusionICM45605
 			BNO085Sensor>(sensorID, sensorInterface, accessInterface);
+#endif
 	}
 
 	template <typename SensorType, typename AccessInterface>

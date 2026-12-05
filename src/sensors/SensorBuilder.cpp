@@ -77,8 +77,10 @@ SensorBuilder::buildSensorDynamically(SensorTypeID type, SensorDefinition sensor
 		//	return buildSensor<MPU9250Sensor>(sensorDef);
 		// case SensorTypeID::BNO080:
 		//	return buildSensor<BNO080Sensor>(sensorDef);
+#ifndef VENTI_AUTO_IMUS
 		case SensorTypeID::BNO085:
 			return buildSensor<BNO085Sensor>(sensorDef);
+#endif
 		// case SensorTypeID::BNO055:
 		//	return buildSensor<BNO055Sensor>(sensorDef);
 		// case SensorTypeID::MPU6050:
@@ -103,10 +105,12 @@ SensorBuilder::buildSensorDynamically(SensorTypeID type, SensorDefinition sensor
 		//	);
 		case SensorTypeID::LSM6DSV:
 			return buildSensor<SoftFusionLSM6DSV>(sensorDef);
+#ifndef VENTI_AUTO_IMUS
 		case SensorTypeID::LSM6DSO:
 			return buildSensor<SoftFusionLSM6DSO>(sensorDef);
 		case SensorTypeID::LSM6DSR:
 			return buildSensor<SoftFusionLSM6DSR>(sensorDef);
+#endif
 		case SensorTypeID::ICM45686:
 			return buildSensor<SoftFusionICM45686>(sensorDef);
 		// case SensorTypeID::ICM45605:
